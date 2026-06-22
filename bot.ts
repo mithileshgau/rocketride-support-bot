@@ -2,10 +2,10 @@ import 'dotenv/config';
 import { Client, GatewayIntentBits, Events, ThreadChannel, type Message } from 'discord.js';
 import { RocketRideClient, Question } from 'rocketride';
 
-// RocketRide support bot ("Rocket Ralph").
+// Discord support bot — answers from your docs via RAG (RocketRide pipelines).
 // - Answers in a THREAD created off the user's message in the support channel.
 // - Carries the whole thread as context on each reply.
-// - When it escalates (pings @RocketRide team) it goes quiet in that thread so the
+// - When it escalates (pings @support team) it goes quiet in that thread so the
 //   human team can answer; it resumes only when a user @-mentions it again.
 
 const PIPELINE = process.env.PIPE || 'pipelines/support.pipe';
@@ -46,10 +46,10 @@ function firstAnswer(response: any): string {
 	return extractFinalText(raw).trim();
 }
 
-// Turn the literal "@RocketRide team" the agent wrote into a real role mention so the team is pinged.
+// Turn the literal "@support team" the agent wrote into a real role mention so the team is pinged.
 function injectRoleMention(text: string): string {
-	if (!ESCALATION_ROLE_ID) return text; // no role configured -> leave "@RocketRide team" as plain text
-	return text.replace(/@RocketRide\s+team/gi, ROLE_MENTION);
+	if (!ESCALATION_ROLE_ID) return text; // no role configured -> leave "@support team" as plain text
+	return text.replace(/@support\s+team/gi, ROLE_MENTION);
 }
 
 // --- Discord message chunking (<=2000 chars, keep fences balanced) ----------
