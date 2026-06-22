@@ -1,0 +1,21 @@
+{
+  "name": "rocketride-support-bot",
+  "version": "1.0.0",
+  "description": "A Discord support bot that answers questions from your docs via RAG, built on RocketRide pipelines.",
+  "scripts": {
+    "ingest": "tsx ingest.ts",
+    "bot": "tsx bot.ts",
+    "start": "tsx bot.ts"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "dotenv": "^17.3.1",
+    "rocketride": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  }
+}
